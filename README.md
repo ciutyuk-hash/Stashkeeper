@@ -19,9 +19,10 @@
 ---
 
 Stashkeeper is a small Windows app that puts a price tag on the items in your stash
-while you play. Open a stash tab, and each item it recognises gets its current
-[poe.ninja](https://poe.ninja/poe2/economy) price in its corner: in Exalted Orbs, or in
-Divine Orbs (gold) when it's worth a Divine or more.
+while you play. Open one of the special stash tabs (Currency, Essences, Fragments, Runes,
+Abyss, Breach, Delirium or Verisium) and every stack gets its value from
+[poe.ninja](https://poe.ninja/poe2/economy) in its slot: in Exalted Orbs, or in
+Divine Orbs once it's worth a Divine or more.
 
 Path of Exile 2 has no stash API, so Stashkeeper works the way you do: it **looks at the
 screen** and recognises items by their icons. It never touches the game itself: no
@@ -31,9 +32,10 @@ clicking, no key presses, no reading the game's memory, no logging in to your ac
 
 ## Features
 
-- **Prices on your stash tabs.** Currency, fragments, essences, omens, abyssal bones, runes,
-  soul cores, idols, uncut gems, catalysts, liquid emotions and uniques
-  ([which tabs](#which-tabs-it-reads)).
+- **Prices on the special stash tabs.** Currency, Essences, Fragments, Runes (all five sub-tabs,
+  with soul cores and idols), Abyss, Breach, Delirium and Verisium
+  ([which tabs](#which-tabs-it-reads)). Uniques, uncut gems, tablets, waystones and gear
+  [aren't priced](#not-priced).
 - **Whole stacks, not single items.** The app reads each stack's size, so every label shows what the
   whole stack is worth, with a small divine or exalted picture. A gold glow round the slot marks stacks
   worth more than your limit (1 divine to start with).
@@ -50,6 +52,7 @@ clicking, no key presses, no reading the game's memory, no logging in to your ac
 - **Fast tab switching.** Old prices disappear the moment you change tab, and a small notice
   says *Checking prices…* and then *Prices ready*. Tabs you've already opened show their
   prices instantly.
+- **Any screen size.** Works from 1280x720 to 4K, and measures your stash tab's exact size itself.
 - **One hotkey.** Press **F7** in game to turn the overlay on or off.
 - **Always current.** Prices refresh every hour. They come from [poe.ninja](https://poe.ninja/poe2/economy),
   copied hourly into this project's [price data](https://github.com/ciutyuk-hash/Stashkeeper/releases/tag/prices)
@@ -72,7 +75,7 @@ clicking, no key presses, no reading the game's memory, no logging in to your ac
 | **Breach** | Known slot by slot | Breach splinters and catalysts |
 | **Delirium** | Known slot by slot | Liquid emotions |
 | **Verisium** | Known slot by slot | Verisium, alloys and crests |
-| **Any other tab** (normal, premium, quad, fragments…) | **Off by default.** Searched for item pictures only if you untick *Only price the special tabs* | Currency, fragments, essences, omens, runes, soul cores, idols, uncut gems, catalysts, liquid emotions, abyssal bones and uniques |
+| **Any other tab** (normal, premium, quad…) | **Off by default.** Searched for item pictures only if you untick *Only price the special tabs* | The same kinds of item as the special tabs: currency, fragments, essences, omens, runes, soul cores, idols, catalysts, liquid emotions, abyssal bones and Verisium items |
 
 *Known slot by slot* means the app recognises the tab's fixed layout and checks each slot, so every
 item you have gets its price in its own slot and empty slots (the faded pictures) never do.
@@ -81,7 +84,13 @@ item you have gets its price in its own slot and empty slots (the faded pictures
 > (Vaal and normal versions, tiers, similar soul cores) can get mixed up, so prices on other tabs may be
 > wrong. That's why it only prices the special tabs unless you turn that off in settings.
 
-**Not priced:** tablets (the tablet tab is skipped), waystones, and rare or magic gear (their price depends on the mods).
+### Not priced
+
+- **Uniques.** Their pictures are big multi-slot art that the app can't match reliably.
+- **Uncut gems.** Their price depends on the gem level, which the picture doesn't show.
+- **Tablets.** The tablet tab is skipped.
+- **Waystones, and rare or magic gear.** Their price depends on the mods.
+
 The same list is in the app under ⚙ → *Tabs it reads*.
 
 | Main window | Settings |
@@ -99,7 +108,7 @@ The same list is in the app under ⚙ → *Tabs it reads*.
 The first time, Windows may show *"Windows protected your PC"* because the app isn't
 signed. Click **More info → Run anyway**.
 
-On first start the app downloads the prices and about 1,100 item pictures. That takes a
+On first start the app downloads the prices and about 550 item pictures. That takes a
 minute or two, and the activity log shows the progress.
 
 ## Set up (once, about a minute)
@@ -137,27 +146,35 @@ Redo the set up if you change your resolution, UI scale or move to another monit
   - 🟡 **Waiting for PoE2 window**: the overlay only works while the game is the active window
   - ⚪ **Overlay off**: press F7 in game
 
-**Reading the tags:** each tag is the price of **one** item (one orb, one essence), not the
-whole stack. **Gold** tags are worth a Divine Orb or more. Items poe.ninja doesn't price
-(rares, waystones, most bases) get no tag.
+**Reading the tags:** each tag is the value of the **whole stack** (count × price), with a small
+Exalted or Divine Orb picture to show the unit. A **gold glow** round the slot marks stacks worth
+your glow limit or more (1 Divine to start with). The text is gold from 1 Divine up, white from
+10 ex, light blue from 1 ex and grey below that. If a stack's number
+can't be read for certain, the tag shows the value of one item, so it's never too high. Empty
+slots and items the app doesn't price get no tag.
 
 ### Settings (⚙)
 
 | Setting | What it does |
 |---|---|
 | League | Which league's prices to use. Pick the one you play in. |
-| Hide items worth less than | Hides tags on cheap items, e.g. `1` hides everything under 1 ex. |
-| Match strictness | Move it **up** if you get wrong tags, **down** if items are missed. |
+| Hide stacks worth less than | Hides tags on cheap stacks, e.g. `1` hides every stack worth under 1 ex. |
+| Match strictness | Only used on other tabs (special tabs are read slot by slot). Move it **up** if you get wrong tags, **down** if items are missed. |
 | Only while the PoE2 window is active | Hides the overlay when you alt-tab away. |
+| Gold glow round stacks worth … div or more | Which stacks get the gold glow. |
+| Show the whole-stash value next to the stash | Turns the whole-stash box on or off. *Reset stash total* empties it, *Put the box back* moves it beside the stash again. |
+| Only price the special tabs | On by default. Untick it to have other tabs searched for item pictures too (less reliable). |
+| Install updates automatically | Off: the app only tells you when a new version is out. |
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| No tags at all | Make sure the game is in **Windowed Fullscreen**, the status line says *Watching your stash*, and **Show sample tags** works. |
+| No tags at all | Make sure the game is in **Windowed Fullscreen**, the status line says *Watching your stash*, and **Show sample tags** works. With *Only price the special tabs* on, only the special tabs get tags. |
+| A special tab gets no tags | Redo **Set up stash area…** with the Currency tab open. If the game changed how a tab looks, please [open an issue](https://github.com/ciutyuk-hash/Stashkeeper/issues) with a screenshot of it. |
 | Set up says it recognised 0–2 items | Open the **Currency** tab with several different orbs and try again; drag the box over the slots only. |
-| Some items have wrong prices | Raise **Match strictness** a little. |
-| Some items have no tag | poe.ninja may not price them, or lower **Match strictness** a little. |
+| Wrong prices on other tabs | Raise **Match strictness** a little, or turn *Only price the special tabs* back on. |
+| Some items have no tag | They may be on the [not priced](#not-priced) list, poe.ninja may have no price for them, or they're under your *Hide stacks worth less than* limit. |
 | F7 does nothing | Another program uses F7. Use the ⏻ button instead. |
 | Anything else | Send the file `data\exilesledger.log` with your report in [Issues](https://github.com/ciutyuk-hash/Stashkeeper/issues). |
 

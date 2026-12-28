@@ -25,7 +25,8 @@ class MirrorTests(unittest.TestCase):
         self.assertEqual(direct, [])
         self.assertEqual(pb.source, "price mirror")
         self.assertAlmostEqual(pb.price_item(parse_item(CURRENCY)).unit_ex, 1.0)
-        self.assertAlmostEqual(pb.price_item(parse_item(UNIQUE)).unit_ex, 0.2)
+        # Uniques are in the mirror, but the app leaves them out (their pictures can't be matched).
+        self.assertIsNone(pb.price_item(parse_item(UNIQUE)))
         self.assertAlmostEqual(pb.ex_per_div, 1 / 0.08696, places=3)
 
     def test_stale_mirror_falls_back(self):

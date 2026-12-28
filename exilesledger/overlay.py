@@ -640,8 +640,7 @@ class OverlayController:
             self._scanner, self._scanner_key = sc, key
         return sc
 
-    @staticmethod
-    def _with_counts(img, dets: list[Detection], offset=(0, 0)) -> list[Detection]:
+    def _with_counts(self, img, dets: list[Detection], offset=(0, 0)) -> list[Detection]:
         """Read the stack size of each item found by the normal search."""
         ox, oy = offset
         for d in dets:

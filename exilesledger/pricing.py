@@ -36,9 +36,13 @@ STASH_TYPES = [
     "UniqueWeapons", "UniqueArmours", "UniqueAccessories", "UniqueFlasks", "UniqueCharms",
     "UniqueJewels", "UniqueSanctumRelics", "UniqueTablets", "PrecursorTablets",
 ]
-# The price mirror keeps every type, but the app leaves these out: tablets aren't priced.
-APP_SKIP = {"UniqueTablets", "PrecursorTablets"}
+# The price mirror keeps every type, but the app leaves these out. Uniques: their pictures are
+# big multi-slot art that can't be matched reliably. Uncut gems: the price depends on the gem
+# level, which the picture doesn't show. Tablets: not priced.
+APP_SKIP = {"UniqueWeapons", "UniqueArmours", "UniqueAccessories", "UniqueFlasks", "UniqueCharms",
+            "UniqueJewels", "UniqueSanctumRelics", "UniqueTablets", "PrecursorTablets", "UncutGems"}
 APP_STASH_TYPES = [t for t in STASH_TYPES if t not in APP_SKIP]
+APP_EXCHANGE_TYPES = [t for t in EXCHANGE_TYPES if t not in APP_SKIP]
 
 
 @dataclass
@@ -166,7 +170,7 @@ class PriceBook:
         uniques: dict[str, list[Price]] = {}
         ex_per_div = None
         q = urllib.parse.quote(league)
-        total = len(EXCHANGE_TYPES) + len(APP_STASH_TYPES)
+        total = len(APP_EXCHANGE_TYPES) + len(APP_STASH_TYPES)
         n = 0
         bundle = self._mirror_file(f"prices-{league_slug(league)}.json", force)
         if not (isinstance(bundle, dict) and time.time() - bundle.get("updated", 0) < MIRROR_MAX_AGE):
@@ -180,7 +184,7 @@ class PriceBook:
                    else f"{BASE}/stash/current/item/overview?league={q}&type={typ}")
             return self._safe_get(url, self._cache_path(league, kind, typ), force, typ)
 
-        for typ in EXCHANGE_TYPES:
+        for typ in APP_EXCHANGE_TYPES:
             n += 1
             if progress:
                 progress(n, total, typ)

@@ -298,7 +298,9 @@ class App:
                 "Other tabs (normal, premium, quad, fragments…) are left alone unless you turn off "
                 "'Only price the special tabs' below. Then they're searched for item pictures, but "
                 "prices there can be wrong: look-alike items get mixed up.\n\n"
-                "Not priced: waystones, and rare or magic gear (their price depends on the mods).")
+                "Not priced: uniques (their pictures can't be matched reliably), uncut gems (the price "
+                "depends on the gem level), tablets, waystones, and rare or magic gear (their price "
+                "depends on the mods).")
 
     def open_settings(self) -> None:
         s = self.settings
