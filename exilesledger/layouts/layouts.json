@@ -3256,6 +3256,249 @@
     "Fragments",
     "Breach"
    ]
+  },
+  {
+   "id": "ritual",
+   "name": "Ritual",
+   "ref_scale": 0.6496,
+   "size": [
+    848,
+    850
+   ],
+   "slots": [
+    [
+     254,
+     39,
+     71,
+     70,
+     "An Audience with the King"
+    ],
+    [
+     353,
+     39,
+     141,
+     70,
+     "Head of the King"
+    ],
+    [
+     523,
+     39,
+     70,
+     70,
+     "Call of the Shadows"
+    ],
+    [
+     254,
+     174,
+     70,
+     70
+    ],
+    [
+     448,
+     174,
+     70,
+     70,
+     "Omen of Gambling"
+    ],
+    [
+     529,
+     174,
+     70,
+     70,
+     "Omen of Bartering"
+    ],
+    [
+     128,
+     291,
+     70,
+     70,
+     "Omen of Sinistral Exaltation"
+    ],
+    [
+     209,
+     291,
+     70,
+     70,
+     "Omen of Dextral Exaltation"
+    ],
+    [
+     290,
+     291,
+     70,
+     70,
+     "Omen of Greater Exaltation"
+    ],
+    [
+     407,
+     291,
+     70,
+     70,
+     "Omen of Sinistral Erasure"
+    ],
+    [
+     488,
+     291,
+     70,
+     70,
+     "Omen of Dextral Erasure"
+    ],
+    [
+     569,
+     291,
+     70,
+     70,
+     "Omen of Whittling"
+    ],
+    [
+     168,
+     372,
+     70,
+     70
+    ],
+    [
+     249,
+     372,
+     70,
+     70,
+     "Omen of Catalysing Exaltation"
+    ],
+    [
+     407,
+     372,
+     70,
+     70,
+     "Omen of Chaotic Rarity"
+    ],
+    [
+     488,
+     372,
+     70,
+     70
+    ],
+    [
+     569,
+     372,
+     70,
+     70
+    ],
+    [
+     650,
+     372,
+     70,
+     70,
+     "Omen of Chaotic Effectiveness"
+    ],
+    [
+     150,
+     489,
+     70,
+     70,
+     "Omen of Sinistral Annulment"
+    ],
+    [
+     231,
+     489,
+     70,
+     70,
+     "Omen of Dextral Annulment"
+    ],
+    [
+     348,
+     489,
+     70,
+     70,
+     "Omen of Chance"
+    ],
+    [
+     429,
+     489,
+     70,
+     70,
+     "Omen of the Ancients"
+    ],
+    [
+     546,
+     489,
+     70,
+     70,
+     "Omen of the Blessed"
+    ],
+    [
+     627,
+     489,
+     70,
+     70,
+     "Omen of Sanctification"
+    ],
+    [
+     150,
+     606,
+     70,
+     70,
+     "Omen of Dextral Crystallisation"
+    ],
+    [
+     231,
+     606,
+     70,
+     70,
+     "Omen of Sinistral Crystallisation"
+    ],
+    [
+     128,
+     741,
+     70,
+     70,
+     "Omen of Resurgence"
+    ],
+    [
+     209,
+     741,
+     70,
+     70,
+     "Omen of Amelioration"
+    ],
+    [
+     290,
+     741,
+     70,
+     70,
+     "Omen of Refreshment"
+    ],
+    [
+     407,
+     741,
+     70,
+     70,
+     "Omen of the Hunt"
+    ],
+    [
+     488,
+     741,
+     70,
+     70,
+     "Omen of Answered Prayers"
+    ],
+    [
+     569,
+     741,
+     70,
+     70,
+     "Omen of Secret Compartments"
+    ],
+    [
+     650,
+     741,
+     70,
+     70,
+     "Omen of Reinforcements"
+    ]
+   ],
+   "categories": [
+    "Ritual",
+    "Fragments"
+   ],
+   "fixed": true
   }
  ]
 }

@@ -13,7 +13,7 @@ class LayoutTests(unittest.TestCase):
 
     def test_all_layouts_load(self):
         ids = {l.id for l in self.book.layouts}
-        self.assertTrue({"currency", "essences", "runes1", "abyss", "breach", "delirium"} <= ids)
+        self.assertTrue({"currency", "essences", "runes1", "abyss", "breach", "delirium", "ritual"} <= ids)
         for l in self.book.layouts:
             self.assertGreater(len(l.slots), 10, l.id)
 
@@ -60,6 +60,21 @@ class LayoutTests(unittest.TestCase):
             self.assertTrue(found, err)
             self.assertEqual(found[0].id, "currency")
             self.assertAlmostEqual(book.true_scale(true * err) / true, 1.0, delta=0.006)
+
+    def test_ritual_slots_name_their_own_item(self):
+        """Omens that differ only in glow colour are told apart by their slot, and a slot with
+        no priced item never gets a price."""
+        from types import SimpleNamespace
+        from exilesledger.pricing import Price
+        lay = next(l for l in self.book.layouts if l.id == "ritual")
+        big = cv2.resize(lay.ref, None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC)
+        frame = cv2.cvtColor(big, cv2.COLOR_GRAY2BGR)
+        for x, y, w, h in lay.slots:
+            frame[y:y + h, x:x + w] = (60, 20, 30)              # every slot filled
+        prices = {n: (Price(n, 1.0, "Ritual"), None) for n in lay.items.values()}
+        dets = self.book.detect(frame, SimpleNamespace(templates=[], _icons=prices), lay.ref_scale)
+        self.assertEqual([d.price.name for d in dets], [lay.items[i] for i in sorted(lay.items)])
+        self.assertEqual(len(set(lay.items.values())), len(lay.items))
 
     def test_unknown_tab_is_left_to_the_normal_scan(self):
         grid = np.full((848, 850, 3), 18, np.uint8)

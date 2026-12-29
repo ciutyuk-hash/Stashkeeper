@@ -20,7 +20,7 @@
 
 Stashkeeper is a small Windows app that puts a price tag on the items in your stash
 while you play. Open one of the special stash tabs (Currency, Essences, Fragments, Runes,
-Abyss, Breach, Delirium or Verisium) and every stack gets its value from
+Abyss, Breach, Delirium, Ritual or Verisium) and every stack gets its value from
 [poe.ninja](https://poe.ninja/poe2/economy) in its slot: in Exalted Orbs, or in
 Divine Orbs once it's worth a Divine or more.
 
@@ -33,7 +33,7 @@ clicking, no key presses, no reading the game's memory, no logging in to your ac
 ## Features
 
 - **Prices on the special stash tabs.** Currency, Essences, Fragments, Runes (all five sub-tabs,
-  with soul cores and idols), Abyss, Breach, Delirium and Verisium
+  with soul cores and idols), Abyss, Breach, Delirium, Ritual and Verisium
   ([which tabs](#which-tabs-it-reads)). Uniques, uncut gems, tablets, waystones and gear
   [aren't priced](#not-priced).
 - **Whole stacks, not single items.** The app reads each stack's size, so every label shows what the
@@ -46,7 +46,7 @@ clicking, no key presses, no reading the game's memory, no logging in to your ac
 
   ![Stack values and the whole-stash box](docs/overlay-currency-glow.png)
 - **Knows the special tabs slot by slot.** Currency, Essences, Fragments, Runes (all five sub-tabs),
-  Abyss, Breach, Delirium and Verisium tabs have a fixed place for every item. The app recognises these tabs
+  Abyss, Breach, Delirium, Ritual and Verisium tabs have a fixed place for every item. The app recognises these tabs
   and checks each slot, so every item you have there gets its price in the right place, and empty
   slots (the faded pictures) never do.
 - **Fast tab switching.** Old prices disappear the moment you change tab, and a small notice
@@ -74,6 +74,7 @@ clicking, no key presses, no reading the game's memory, no logging in to your ac
 | **Abyss** | Known slot by slot | Abyssal bones and abyss omens |
 | **Breach** | Known slot by slot | Breach splinters and catalysts |
 | **Delirium** | Known slot by slot | Liquid emotions |
+| **Ritual** | Known slot by slot | Omens, An Audience with the King, Head of the King and Call of the Shadows |
 | **Verisium** | Known slot by slot | Verisium, alloys and crests |
 | **Any other tab** (normal, premium, quad…) | **Off by default.** Searched for item pictures only if you untick *Only price the special tabs* | The same kinds of item as the special tabs: currency, fragments, essences, omens, runes, soul cores, idols, catalysts, liquid emotions, abyssal bones and Verisium items |
 

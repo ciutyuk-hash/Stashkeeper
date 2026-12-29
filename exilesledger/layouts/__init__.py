@@ -47,7 +47,8 @@ class Layout:
     slots: list[tuple[int, int, int, int]]
     categories: set
     items: dict            # slot index -> the item that belongs there (only where it matters)
-    ref: np.ndarray        # quarter-size grey picture of the tab
+    fixed: bool = False    # every slot only ever holds its own item, so the slot alone names it
+    ref: np.ndarray = None  # quarter-size grey picture of the tab
     mask: np.ndarray = None  # 255 where the picture is the same for everyone, 0 inside slots
     soft: np.ndarray = None  # ref, softened (for finding the rough size)
 
@@ -129,7 +130,7 @@ class LayoutBook:
             self.layouts.append(Layout(
                 id=d["id"], name=d["name"], ref_scale=float(d["ref_scale"]),
                 size=tuple(d["size"]), slots=[tuple(s[:4]) for s in d["slots"]],
-                categories=set(d.get("categories", [])), ref=ref,
+                categories=set(d.get("categories", [])), ref=ref, fixed=bool(d.get("fixed")),
                 items={i: s[4] for i, s in enumerate(d["slots"]) if len(s) > 4}))
             self.layouts[-1].mask = _shared_mask(self.layouts[-1])
             self.layouts[-1].soft = _soft(ref)
@@ -290,6 +291,14 @@ class LayoutBook:
             if not self.filled(frame, box):
                 continue
             x, y, w, h = box
+            if lay.fixed:
+                # Look-alike omens (same drawing, other glow) can't be mixed up here. A slot
+                # without a name holds something poe.ninja has no price for: leave it alone.
+                price = by_name.get(lay.items.get(i, ""))
+                if price is not None:
+                    count = read_count(frame[y:y + h, x:x + w], f) or 1
+                    out.append(Detection(x=x, y=y, w=w, h=h, price=price, score=1.0, count=count))
+                continue
             m = max(4, w // 12)
             crop = frame[max(0, y - m):y + h + m, max(0, x - m):x + w + m]
             hit = scanner.identify(crop, lay.categories or None)
